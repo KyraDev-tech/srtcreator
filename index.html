@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT Subtitle Creator - Professional Subtitle Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-closed-captioning"></i>
+                <h1>SRT Creator Pro</h1>
+            </div>
+            <p class="subtitle">Create professional subtitles with advanced styling</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <div class="control-group">
+                    <button id="addSubtitle" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Subtitle
+                    </button>
+                    <button id="importSrt" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> Import SRT
+                    </button>
+                    <button id="exportSrt" class="btn btn-success">
+                        <i class="fas fa-download"></i> Export SRT
+                    </button>
+                    <button id="clearAll" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="style-controls">
+                    <h3>Styling Options</h3>
+                    <div class="style-group">
+                        <label>
+                            <input type="checkbox" id="allCaps" checked> ALL CAPS
+                        </label>
+                        <label>
+                            <input type="checkbox" id="greenBars" checked> Green Bar Style
+                        </label>
+                        <label>
+                            <input type="checkbox" id="shortPhrases" checked> Short Phrases
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subtitle-editor">
+                <div class="subtitle-list" id="subtitleList">
+                    <!-- Subtitles will be added here dynamically -->
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <h3>Preview</h3>
+                <div class="preview-area" id="previewArea">
+                    <div class="preview-text">Your subtitles will appear here</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden file input for import -->
+        <input type="file" id="fileInput" accept=".srt" style="display: none;">
+    </div>
+
+    <!-- Subtitle Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Subtitle</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Start Time:</label>
+                    <input type="text" id="startTime" placeholder="00:00:00,000">
+                </div>
+                <div class="form-group">
+                    <label>End Time:</label>
+                    <input type="text" id="endTime" placeholder="00:00:01,000">
+                </div>
+                <div class="form-group">
+                    <label>Text:</label>
+                    <textarea id="subtitleText" placeholder="Enter subtitle text..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSubtitle" class="btn btn-primary">Save</button>
+                <button id="cancelEdit" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
